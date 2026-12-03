@@ -23,11 +23,13 @@ class WorkOrderUpdate(BaseModel):
 
 # Схема для отображения заказ-наряда
 class WorkOrderResponse(BaseModel):
+
     id: int
     vehicle_id: int
     description: str
     status: str
     total_cost: Decimal
     created_at: datetime
+    service_ids: list[int]
 
     model_config = ConfigDict(from_attributes=True)

@@ -120,3 +120,6 @@ class WorkOrder(Base):
         secondary=work_order_services,
         back_populates="work_orders",
     )
+    @property
+    def service_ids(self) -> list[int]:
+        return [service.id for service in self.services]
