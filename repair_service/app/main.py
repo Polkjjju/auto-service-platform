@@ -1,4 +1,8 @@
+
 from fastapi import FastAPI
+
+# Импортируем маршруты микросервиса
+from repair_service.app.api.repair_tasks import router as repair_tasks_router
 
 
 # Создание микросервиса «Прозрачный ремонт»
@@ -10,6 +14,10 @@ app = FastAPI(
     ),
     version="1.0.0"
 )
+
+
+# Подключение API-маршрутов
+app.include_router(repair_tasks_router)
 
 
 # Главная страница микросервиса
