@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">А</div>
+            <div>
+                <h2>АвтоСервис</h2>
+                <span>{{ system_subtitle }}</span>
+            </div>
+        </div>
+
+        <div class="menu-title">ГЛАВНОЕ МЕНЮ</div>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link active" data-page="dashboard">
+                <span>▦</span> Главная панель
+            </a>
+            <a href="#" class="nav-link" data-page="clients">
+                <span>♙</span> Клиенты
+            </a>
+            <a href="#" class="nav-link" data-page="vehicles">
+                <span>▣</span> Автомобили
+            </a>
+            <a href="#" class="nav-link" data-page="services">
+                <span>⚙</span> Услуги
+            </a>
+            <a href="#" class="nav-link" data-page="work-orders">
+                <span>▤</span> Заказ-наряды
+            </a>
+            <a href="#" class="nav-link" data-page="repair">
+                <span>🔧</span> Прозрачный ремонт
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Система управления автосервисом
+            </div>
+            <span class="version">Версия 1.0</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <div class="breadcrumb">АИС / Главная</div>
+                <h1 id="page-title">Главная панель</h1>
+            </div>
+
+            <div class="user-info">
+                <div class="user-avatar">А</div>
+                <div>
+                    <strong>Администратор</strong>
+                    <span>Панель управления</span>
+                </div>
+            </div>
+        </header>
+
+        <section id="dashboard-page" class="page">
+            <div class="welcome">
+                <div>
+                    <span class="welcome-label">ИНФОРМАЦИОННАЯ СИСТЕМА</span>
+                    <h2>Добро пожаловать в АИС «Автосервис»</h2>
+                    <p>
+                        Управление клиентами, автомобилями, услугами
+                        и ремонтными работами в одном месте.
+                    </p>
+                </div>
+                <div class="welcome-icon">🚘</div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Обзор системы</h2>
+                    <p>Основные показатели автосервиса</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">♙</div>
+                    <div class="stat-name">Клиенты</div>
+                    <div class="stat-value" id="clients-count">—</div>
+                    <div class="stat-description">Зарегистрировано в системе</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <div class="stat-name">Автомобили</div>
+                    <div class="stat-value" id="vehicles-count">—</div>
+                    <div class="stat-description">На учёте автосервиса</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">⚙</div>
+                    <div class="stat-name">Услуги</div>
+                    <div class="stat-value" id="services-count">—</div>
+                    <div class="stat-description">Доступно в каталоге</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">▤</div>
+                    <div class="stat-name">Заказ-наряды</div>
+                    <div class="stat-value" id="orders-count">—</div>
+                    <div class="stat-description">Всего создано</div>
+                </div>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Функциональные разделы</h2>
+                    <p>Выберите раздел для работы с системой</p>
+                </div>
+            </div>
+
+            <div class="modules-grid">
+                <button class="module-card" data-page="clients">
+                    <span class="module-icon">♙</span>
+                    <strong>Клиенты</strong>
+                    <span>Управление данными клиентов</span>
+                    <span class="module-arrow">Перейти →</span>
+                </button>
+
+                <button class="module-card" data-page="vehicles">
+                    <span class="module-icon">🚗</span>
+                    <strong>Автомобили</strong>
+                    <span>Учёт автомобилей клиентов</span>
+                    <span class="module-arrow">Перейти →</span>
+                </button>
+
+                <button class="module-card" data-page="services">
+                    <span class="module-icon">⚙</span>
+                    <strong>Услуги</strong>
+                    <span>Каталог услуг и стоимость</span>
+                    <span class="module-arrow">Перейти →</span>
+                </button>
+
+                <button class="module-card" data-page="work-orders">
+                    <span class="module-icon">📋</span>
+                    <strong>Заказ-наряды</strong>
+                    <span>Управление ремонтными заказами</span>
+                    <span class="module-arrow">Перейти →</span>
+                </button>
+
+                <button class="module-card repair-module" data-page="repair">
+                    <span class="module-icon">🔧</span>
+                    <strong>Прозрачный ремонт</strong>
+                    <span>Контроль выполнения ремонтных работ</span>
+                    <span class="module-arrow">Перейти →</span>
+                </button>
+            </div>
+
+            <div class="notice">
+                <span>ℹ</span>
+                <div>
+                    <strong>Информация о системе</strong>
+                    <p>
+                        АИС «Автосервис» предназначена для автоматизации
+                        работы автосервиса. Микросервис «Прозрачный ремонт»
+                        обеспечивает контроль выполнения работ и хранение истории изменений.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+
+<section id="content-page" class="page hidden">
+
+    <!-- Раздел клиентов -->
+    <div id="clients-page" class="module-page hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Список клиентов</h2>
+                <p>Управление клиентами автосервиса</p>
+            </div>
+
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-clients">
+                    Обновить
+                </button>
+
+                <button class="primary-button" id="add-client">
+                    + Добавить клиента
+                </button>
+            </div>
+        </div>
+
+        <!-- Поиск -->
+        <div class="search-panel">
+            <input
+                type="text"
+                id="client-search"
+                placeholder="Поиск по ФИО или телефону..."
+            >
+        </div>
+
+        <!-- Сообщения -->
+        <div id="clients-message" class="message hidden"></div>
+
+        <!-- Таблица клиентов -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>ФИО клиента</th>
+                        <th>Телефон</th>
+                        <th>Электронная почта</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+
+                <tbody id="clients-table-body">
+                    <tr>
+                        <td colspan="5">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Форма клиента -->
+        <div id="client-form-container" class="form-container hidden">
+
+            <div class="form-card">
+
+                <h2 id="client-form-title">Добавление клиента</h2>
+
+                <form id="client-form">
+
+                    <div class="form-group">
+                        <label for="client-full-name">ФИО клиента</label>
+                        <input
+                            type="text"
+                            id="client-full-name"
+                            required
+                            maxlength="150"
+                            placeholder="Иванов Иван Иванович"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client-phone">Номер телефона</label>
+                        <input
+                            type="tel"
+                            id="client-phone"
+                            required
+                            placeholder="+7 900 000-00-00"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="client-email">Электронная почта</label>
+                        <input
+                            type="email"
+                            id="client-email"
+                            placeholder="example@mail.ru"
+                        >
+                    </div>
+
+                    <div id="client-form-error" class="message hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Сохранить
+                        </button>
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-client-form"
+                        >
+                            Отмена
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Раздел автомобилей -->
+    <div id="vehicles-page" class="module-page hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Список автомобилей</h2>
+                <p>Учёт автомобилей и их владельцев</p>
+            </div>
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-vehicles">
+                    Обновить
+                </button>
+                <button class="primary-button" id="add-vehicle">
+                    + Добавить автомобиль
+                </button>
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <input
+                type="text"
+                id="vehicle-search"
+                placeholder="Поиск по марке, модели или VIN..."
+            >
+        </div>
+
+        <div id="vehicles-message" class="message hidden"></div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Владелец</th>
+                        <th>Марка</th>
+                        <th>Модель</th>
+                        <th>Год</th>
+                        <th>VIN</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="vehicles-table-body">
+                    <tr>
+                        <td colspan="7">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="vehicle-form-container" class="form-container hidden">
+            <div class="form-card">
+                <h2 id="vehicle-form-title">Добавление автомобиля</h2>
+
+                <form id="vehicle-form">
+
+                    <div class="form-group">
+                        <label for="vehicle-client">Владелец автомобиля</label>
+                        <select id="vehicle-client" required>
+                            <option value="">Выберите клиента</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-make">Марка автомобиля</label>
+                        <input
+                            type="text"
+                            id="vehicle-make"
+                            required
+                            maxlength="80"
+                            placeholder="Например, Toyota"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-model">Модель автомобиля</label>
+                        <input
+                            type="text"
+                            id="vehicle-model"
+                            required
+                            maxlength="80"
+                            placeholder="Например, Camry"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-year">Год выпуска</label>
+                        <input
+                            type="number"
+                            id="vehicle-year"
+                            min="1900"
+                            max="2100"
+                            placeholder="Например, 2020"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vehicle-vin">VIN-номер</label>
+                        <input
+                            type="text"
+                            id="vehicle-vin"
+                            maxlength="17"
+                            placeholder="17 символов, если известен"
+                        >
+                    </div>
+
+                    <div id="vehicle-form-error" class="message hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Сохранить
+                        </button>
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-vehicle-form"
+                        >
+                            Отмена
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Раздел услуг -->
+    <div id="services-page" class="module-page hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Каталог услуг</h2>
+                <p>Управление услугами и их стоимостью</p>
+            </div>
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-services">
+                    Обновить
+                </button>
+                <button class="primary-button" id="add-service">
+                    + Добавить услугу
+                </button>
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <input
+                type="text"
+                id="service-search"
+                placeholder="Поиск по названию или описанию..."
+            >
+        </div>
+
+        <div id="services-message" class="message hidden"></div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название услуги</th>
+                        <th>Описание</th>
+                        <th>Стоимость, руб.</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="services-table-body">
+                    <tr>
+                        <td colspan="5">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="service-form-container" class="form-container hidden">
+            <div class="form-card">
+                <h2 id="service-form-title">Добавление услуги</h2>
+
+                <form id="service-form">
+
+                    <div class="form-group">
+                        <label for="service-name">Название услуги</label>
+                        <input
+                            type="text"
+                            id="service-name"
+                            required
+                            maxlength="150"
+                            placeholder="Например, Замена масла"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service-description">Описание услуги</label>
+                        <textarea
+                            id="service-description"
+                            rows="4"
+                            placeholder="Укажите подробности выполнения услуги"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="service-price">Стоимость, руб.</label>
+                        <input
+                            type="number"
+                            id="service-price"
+                            required
+                            min="0"
+                            step="0.01"
+                            placeholder="Например, 2500"
+                        >
+                    </div>
+
+                    <div id="service-form-error" class="message hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Сохранить
+                        </button>
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-service-form"
+                        >
+                            Отмена
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Раздел заказ-нарядов -->
+    <div id="work-orders-page" class="module-page hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Заказ-наряды</h2>
+                <p>Управление ремонтными заказами автосервиса</p>
+            </div>
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-work-orders">
+                    Обновить
+                </button>
+                <button class="primary-button" id="add-work-order">
+                    + Создать заказ-наряд
+                </button>
+            </div>
+        </div>
+
+        <div class="search-panel">
+            <input
+                type="text"
+                id="work-order-search"
+                placeholder="Поиск по описанию или номеру заказа..."
+            >
+        </div>
+
+        <div id="work-orders-message" class="message hidden"></div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Автомобиль</th>
+                        <th>Описание работ</th>
+                        <th>Статус</th>
+                        <th>Стоимость, руб.</th>
+                        <th>Дата создания</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="work-orders-table-body">
+                    <tr>
+                        <td colspan="7">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="work-order-form-container" class="form-container hidden">
+            <div class="form-card">
+                <h2 id="work-order-form-title">Создание заказ-наряда</h2>
+
+                <form id="work-order-form">
+
+                    <div class="form-group">
+                        <label for="work-order-vehicle">Автомобиль</label>
+                        <select id="work-order-vehicle" required>
+                            <option value="">Выберите автомобиль</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="work-order-description">Описание работ</label>
+                        <textarea
+                            id="work-order-description"
+                            rows="4"
+                            required
+                            placeholder="Опишите неисправность и необходимые работы"
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="work-order-services">Услуги</label>
+                        <select id="work-order-services" multiple size="5">
+                        </select>
+                        <small>Для выбора нескольких услуг удерживайте Command (⌘) на Mac.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="work-order-status">Статус заказа</label>
+                        <select id="work-order-status">
+                            <option value="new">Новый</option>
+                            <option value="in_progress">В работе</option>
+                            <option value="completed">Завершён</option>
+                            <option value="cancelled">Отменён</option>
+                        </select>
+                    </div>
+
+                    <div id="work-order-total-preview" class="message">
+                        Выберите услуги для расчёта стоимости.
+                    </div>
+
+                    <div id="work-order-form-error" class="message hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Сохранить
+                        </button>
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-work-order-form"
+                        >
+                            Отмена
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Раздел «Прозрачный ремонт» -->
+    <div id="repair-page" class="module-page hidden">
+
+        <div class="section-heading">
+            <div>
+                <h2>Прозрачный ремонт</h2>
+                <p>Контроль выполнения ремонтных работ и история изменений их статусов.</p>
+            </div>
+
+            <div class="section-actions">
+                <button class="secondary-button" id="refresh-repair">
+                    Обновить
+                </button>
+                <button class="primary-button" id="add-repair-task">
+                    Добавить работу
+                </button>
+            </div>
+        </div>
+
+        <div id="repair-message" class="message hidden"></div>
+
+        <div class="search-panel">
+            <input
+                type="text"
+                id="repair-search"
+                placeholder="Поиск по компоненту, описанию или механику..."
+            >
+        </div>
+
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Заказ-наряд</th>
+                        <th>Узел автомобиля</th>
+                        <th>Описание работы</th>
+                        <th>Механик</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="repair-table-body">
+                    <tr>
+                        <td colspan="7">Загрузка данных...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Форма создания и редактирования ремонтной работы -->
+        <div id="repair-form-container" class="form-container hidden">
+            <div class="form-card">
+                <h2 id="repair-form-title">Добавление ремонтной работы</h2>
+
+                <form id="repair-form">
+
+                    <div class="form-group">
+                        <label for="repair-work-order">Заказ-наряд</label>
+                        <select id="repair-work-order" required>
+                            <option value="">Выберите заказ-наряд</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repair-component">Узел автомобиля</label>
+                        <input
+                            type="text"
+                            id="repair-component"
+                            placeholder="Например: Двигатель"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repair-description">Описание работы</label>
+                        <textarea
+                            id="repair-description"
+                            rows="4"
+                            placeholder="Опишите выполняемые ремонтные работы..."
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="repair-mechanic">Механик</label>
+                        <input
+                            type="text"
+                            id="repair-mechanic"
+                            placeholder="Фамилия и имя механика"
+                            maxlength="150"
+                        >
+                    </div>
+
+                    <div id="repair-form-error" class="message error hidden"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-button">
+                            Сохранить
+                        </button>
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancel-repair-form"
+                        >
+                            Отмена
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- История изменения статусов ремонтной работы -->
+        <div id="repair-history-container" class="form-container hidden">
+            <div class="form-card">
+                <h2>История выполнения работ</h2>
+                <div id="repair-history-content"></div>
+                <div class="form-actions">
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="close-repair-history"
+                    >
+                        Закрыть историю
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Заглушка для остальных разделов -->
+    <div id="placeholder-page" class="placeholder">
+
+        <div class="placeholder-icon">⚙</div>
+
+        <h2 id="placeholder-title">Раздел</h2>
+
+        <p id="placeholder-description">
+            Раздел готовится к подключению.
+        </p>
+
+        <button class="primary-button" id="back-home">
+            Вернуться на главную
+        </button>
+
+    </div>
+
+</section>
+
+
+        <footer class="footer">
+            АИС «Автосервис» · Учебный проект · 2026
+        </footer>
+    </main>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,27 +1,22 @@
 services:
+
   postgres:
     image: postgres:18
     container_name: auto-service-postgres
     restart: unless-stopped
-
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
-
       AUTO_SERVICE_DB_USER: ${AUTO_SERVICE_DB_USER}
       AUTO_SERVICE_DB_PASSWORD: ${AUTO_SERVICE_DB_PASSWORD}
-
       REPAIR_SERVICE_DB_USER: ${REPAIR_SERVICE_DB_USER}
       REPAIR_SERVICE_DB_PASSWORD: ${REPAIR_SERVICE_DB_PASSWORD}
-
     ports:
       - "127.0.0.1:5432:5432"
-
     volumes:
       - postgres_data:/var/lib/postgresql
       - ./database/init:/docker-entrypoint-initdb.d:ro
-
     healthcheck:
       test:
         - CMD-SHELL
@@ -30,6 +25,71 @@ services:
       timeout: 5s
       retries: 10
       start_period: 10s
+
+  repair_service:
+    build:
+      context: .
+      dockerfile: repair_service/Dockerfile
+    container_name: auto-service-repair-service
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      REPAIR_SERVICE_DB_NAME: repair_service_db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: >
+      sh -c "python -m repair_service.app.db.create_tables &&
+      uvicorn repair_service.app.main:app --host 0.0.0.0 --port 8001"
+    ports:
+      - "127.0.0.1:8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  main_app:
+    build:
+      context: .
+      dockerfile: main_app/Dockerfile
+    container_name: auto-service-main-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      AUTO_SERVICE_DB_NAME: auto_service_db
+      REPAIR_SERVICE_URL: http://repair_service:8001
+    depends_on:
+      postgres:
+        condition: service_healthy
+      repair_service:
+        condition: service_healthy
+    command: >
+      sh -c "python -m main_app.app.db.create_tables &&
+      uvicorn main_app.app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
 
 volumes:
   postgres_data:

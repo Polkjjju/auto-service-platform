@@ -34,3 +34,4 @@ dist/
 # IDE
 .idea/
 .vscode/
+*.backup

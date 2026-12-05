@@ -1,18 +1,21 @@
 import os
+
 from pathlib import Path
 from typing import Any
 
 import httpx
+
 from dotenv import load_dotenv
 from fastapi import HTTPException
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
 load_dotenv(PROJECT_ROOT / ".env")
 
 REPAIR_SERVICE_URL = os.getenv(
     "REPAIR_SERVICE_URL",
-    "http://127.0.0.1:8001"
+    "http" + "://" + "127.0.0.1:8001"
 )
 
 

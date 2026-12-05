@@ -1,10 +1,13 @@
-
 import os
+
 from pathlib import Path
 
 from dotenv import load_dotenv
+
 from sqlalchemy import create_engine
+
 from sqlalchemy.engine import URL
+
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 
@@ -20,9 +23,9 @@ DATABASE_URL = URL.create(
     drivername="postgresql+psycopg",
     username=os.getenv("AUTO_SERVICE_DB_USER"),
     password=os.getenv("AUTO_SERVICE_DB_PASSWORD"),
-    host="localhost",
-    port=5432,
-    database=os.getenv("POSTGRES_DB"),
+    host=os.getenv("DB_HOST", "localhost"),
+    port=int(os.getenv("DB_PORT", "5432")),
+    database=os.getenv("AUTO_SERVICE_DB_NAME", "auto_service_db"),
 )
 
 
@@ -53,5 +56,3 @@ def get_db():
         yield db
     finally:
         db.close()
-
-

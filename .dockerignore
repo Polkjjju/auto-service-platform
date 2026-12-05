@@ -1,0 +1,11 @@
+venv/
+.venv/
+.git/
+.gitignore
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.DS_Store
+*.backup
+postgres_data/
